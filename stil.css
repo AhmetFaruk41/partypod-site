@@ -36,11 +36,15 @@ strong { font-weight: 700; }
 h1, h2, .marka, .ana main a { font-family: Anybody, Onest, sans-serif; font-weight: 900; }
 h1 { margin: 0; line-height: 0.98; letter-spacing: -0.01em; }
 
+/* İkon telefondaki gibi yuvarlak köşelidir; zemini sayfayla aynı sarı olduğu için kenarını ince çizgi belli eder. */
+header img { display: block; flex: none; border-radius: 22.5%; box-shadow: 0 0 0 1px rgb(26 20 0 / 0.16); }
+
 .atla { position: absolute; left: -999px; }
 .atla:focus { left: 8px; top: 8px; z-index: 1; padding: 12px 16px; background: var(--murekkep); color: var(--sari); }
 
 /* ---------- Ana sayfa: ad ekranı doldurur, altında üç şerit ---------- */
 .ana header { padding: clamp(56px, 14vh, 140px) var(--kenar) 0; }
+.ana header img { margin-bottom: 24px; }
 .ana h1 { font-size: min(12.4vw, 11rem); font-stretch: 125%; margin-left: -0.04em; white-space: nowrap; }
 .ana main { display: flex; flex-direction: column; }
 .ana main p { max-width: 30ch; margin: 24px var(--kenar) clamp(48px, 10vh, 96px); font-size: clamp(1.25rem, 3.4vw, 1.75rem); line-height: 1.35; }
