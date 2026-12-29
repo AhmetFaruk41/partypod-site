@@ -1,0 +1,108 @@
+/* PartyPod sitesi. Renkler ve yazılar uygulamanınkidir (docs/tasarim.md bölüm 2 ve 3). */
+@font-face { font-family: Anybody; src: url("yazi/Anybody-900-75.ttf"); font-weight: 900; font-stretch: 75%; font-display: swap; }
+@font-face { font-family: Anybody; src: url("yazi/Anybody-900-125.ttf"); font-weight: 900; font-stretch: 125%; font-display: swap; }
+@font-face { font-family: Onest; src: url("yazi/Onest-Medium.ttf"); font-weight: 500; font-display: swap; }
+@font-face { font-family: Onest; src: url("yazi/Onest-Bold.ttf"); font-weight: 700; font-display: swap; }
+
+:root {
+  --sari: #FFD00A;
+  --acik: #FFE36B;
+  --koyu: #F7B500;
+  --soluk: #FFF0B3;
+  --murekkep: #1A1400;
+  --murekkep2: #5A4600;
+  --kenar: clamp(20px, 5vw, 48px);
+  --satir: 42rem;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--sari);
+  color: var(--murekkep);
+  font: 500 1.0625rem/1.6 Onest, system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+main { flex: 1; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--murekkep); outline-offset: 3px; }
+strong { font-weight: 700; }
+h1, h2, .marka, .ana main a { font-family: Anybody, Onest, sans-serif; font-weight: 900; }
+h1 { margin: 0; line-height: 0.98; letter-spacing: -0.01em; }
+
+.atla { position: absolute; left: -999px; }
+.atla:focus { left: 8px; top: 8px; z-index: 1; padding: 12px 16px; background: var(--murekkep); color: var(--sari); }
+
+/* ---------- Ana sayfa: ad ekranı doldurur, altında üç şerit ---------- */
+.ana header { padding: clamp(56px, 14vh, 140px) var(--kenar) 0; }
+.ana h1 { font-size: min(12.4vw, 11rem); font-stretch: 125%; margin-left: -0.04em; white-space: nowrap; }
+.ana main { display: flex; flex-direction: column; }
+.ana main p { max-width: 30ch; margin: 24px var(--kenar) clamp(48px, 10vh, 96px); font-size: clamp(1.25rem, 3.4vw, 1.75rem); line-height: 1.35; }
+.ana main ul { list-style: none; margin: auto 0 0; padding: 0; }
+.ana main li a {
+  display: block;
+  padding: 22px var(--kenar);
+  font-size: clamp(1.6rem, 7vw, 3rem);
+  font-stretch: 75%;
+  line-height: 1.1;
+  text-decoration: none;
+}
+.ana main li a:hover, .ana main li a:focus-visible { text-decoration: underline; text-decoration-thickness: 3px; }
+.ana main li a:focus-visible { outline-offset: -6px; }
+.ana main li:nth-child(1) a { background: var(--acik); }
+.ana main li:nth-child(2) a { background: var(--koyu); }
+.ana main li:nth-child(3) a { background: var(--acik); }
+
+/* ---------- Metin sayfaları: sarı başlık, beyaz sayfa ---------- */
+.metin header { padding: 20px var(--kenar) 36px; }
+.metin header > * { max-width: var(--satir); margin-inline: auto; }
+.marka { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 1.25rem; font-stretch: 125%; text-decoration: none; }
+.metin h1 { margin-top: 28px; font-size: clamp(2.6rem, 11vw, 4.6rem); font-stretch: 75%; line-height: 1.06; text-wrap: balance; }
+.metin main { background: #fff; padding: 32px var(--kenar) 64px; }
+.metin main > * { max-width: var(--satir); margin-inline: auto; }
+.metin h2 { margin-top: 2.2em; margin-bottom: 0.5em; font-size: clamp(1.5rem, 5vw, 1.9rem); font-stretch: 75%; line-height: 1.12; scroll-margin-top: 16px; }
+.metin p, .metin main > ul { margin-block: 0 1em; }
+.metin main > ul { padding-left: 1.2em; }
+.metin li { margin-bottom: 0.45em; }
+.metin li::marker { color: var(--murekkep2); }
+
+details { margin-bottom: 1.5em; background: var(--soluk); }
+summary { padding: 12px 16px; font-weight: 700; cursor: pointer; }
+details ul { margin: 0; padding: 0 16px 12px; list-style: none; }
+details li { margin: 0; }
+details a { display: block; padding: 8px 0; }
+
+table { width: 100%; margin-bottom: 1.5em; border-collapse: collapse; font-size: 0.975rem; line-height: 1.5; text-align: left; }
+th, td { padding: 12px 14px 12px 0; vertical-align: top; }
+th { font-weight: 700; }
+thead th { border-bottom: 3px solid var(--murekkep); }
+tbody tr + tr > * { border-top: 1px solid #E3DFD0; }
+.etiket { display: none; }
+
+/* Sütunlar sığmayınca her satır alt alta okunur; sütun adı hücrenin üstüne yazılır. */
+@media (max-width: 760px) {
+  table, tbody, tr, tbody th, td { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tbody tr { padding: 14px 0; border-top: 3px solid var(--murekkep); }
+  tbody tr + tr > * { border-top: 0; }
+  tbody th, td { padding: 0 0 8px; }
+  tbody th { font-size: 1.0625rem; }
+  .etiket { display: block; font-size: 0.875rem; color: var(--murekkep2); }
+}
+
+/* ---------- Alt ---------- */
+footer { background: var(--murekkep); color: var(--sari); padding: 20px var(--kenar) 28px; }
+footer > * { max-width: var(--satir); margin-inline: auto; }
+.ana footer > * { max-width: none; }
+footer nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+footer a { display: inline-block; padding: 10px 0; }
+footer a[aria-current] { text-decoration: none; }
+footer p { margin-block: 0; font-size: 0.9375rem; }
+footer nav + p { margin-top: 8px; }
+footer :focus-visible { outline-color: var(--sari); }
