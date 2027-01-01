@@ -42,7 +42,7 @@ header img { display: block; flex: none; border-radius: 22.5%; box-shadow: 0 0 0
 .atla { position: absolute; left: -999px; }
 .atla:focus { left: 8px; top: 8px; z-index: 1; padding: 12px 16px; background: var(--murekkep); color: var(--sari); }
 
-/* ---------- Ana sayfa: ad ekranı doldurur, altında üç şerit ---------- */
+/* ---------- Ana sayfa: ad ekranı doldurur, altında dört şerit ---------- */
 .ana header { padding: clamp(56px, 14vh, 140px) var(--kenar) 0; }
 .ana header img { margin-bottom: 24px; }
 .ana h1 { font-size: min(12.4vw, 11rem); font-stretch: 125%; margin-left: -0.04em; white-space: nowrap; }
@@ -59,9 +59,10 @@ header img { display: block; flex: none; border-radius: 22.5%; box-shadow: 0 0 0
 }
 .ana main li a:hover, .ana main li a:focus-visible { text-decoration: underline; text-decoration-thickness: 3px; }
 .ana main li a:focus-visible { outline-offset: -6px; }
-.ana main li:nth-child(1) a { background: var(--acik); }
-.ana main li:nth-child(2) a { background: var(--koyu); }
-.ana main li:nth-child(3) a { background: var(--acik); }
+.ana main li:nth-child(even) a { background: var(--acik); }
+.ana main li:nth-child(odd) a { background: var(--koyu); }
+/* İlk şerit mağaza bağlantısıdır. */
+.ana main li:first-child a { background: var(--murekkep); color: var(--sari); }
 
 /* ---------- Metin sayfaları: sarı başlık, beyaz sayfa ---------- */
 .metin header { padding: 20px var(--kenar) 36px; }
